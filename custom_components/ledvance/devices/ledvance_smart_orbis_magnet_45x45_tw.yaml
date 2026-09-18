@@ -1,0 +1,50 @@
+name: Tunable White Light
+
+products:
+  - id: keytg5kq8gvkv9dh
+    manufacturer: LEDVANCE
+    model: SMART+ ORBIS MAGNET 45x45 Tunable White
+
+entities:
+  - entity: light
+    dps:
+      - id: 20
+        name: switch
+        type: boolean
+
+      - id: 21
+        name: work_mode
+        type: string
+        optional: true
+
+      - id: 22
+        name: brightness
+        type: integer
+        optional: true
+        range:
+          min: 0
+          max: 1000
+
+      - id: 23
+        name: color_temp
+        type: integer
+        optional: true
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 3000
+              max: 6500
+
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        name: second
+        type: integer
+        optional: true
+        range:
+          min: 0
+          max: 86400
